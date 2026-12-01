@@ -1,0 +1,6 @@
+{
+  "name": "Locação de Caçambas — Pré-Publicação",
+  "description": "Landing page profissional para aluguel e locação de caçambas de entulho com orçamento rápido pelo WhatsApp e conformidade para Google Ads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

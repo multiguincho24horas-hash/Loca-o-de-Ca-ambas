@@ -1,0 +1,4 @@
+# Arquivo em estado de pré-publicação.
+# Antes de publicar e anunciar no Google Ads, altere para Allow: / e atualize o domínio no Sitemap.
+User-agent: *
+Disallow: /
