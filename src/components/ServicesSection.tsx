@@ -1,4 +1,5 @@
 import React from 'react';
+import { SECTION_IMAGES } from '../config/galleryConfig';
 import { ResponsiveImage } from './ResponsiveImage';
 import { WhatsAppButton } from './WhatsAppButton';
 
@@ -9,8 +10,9 @@ const SERVICE_CARDS = [
     description: 'Mais praticidade para organizar os resíduos da construção.',
     ctaLabel: 'SOLICITAR ORÇAMENTO',
     message: 'Olá! Gostaria de solicitar um orçamento de caçamba para obra.',
-    image: '/src/assets/images/cacamba_obra_comercial_1796099256976.jpg',
-    imageAlt: 'Caçamba instalada em obra de construção civil',
+    image: SECTION_IMAGES.serviceObra.src,
+    imageAlt: SECTION_IMAGES.serviceObra.alt,
+    isIllustrativePreview: SECTION_IMAGES.serviceObra.isIllustrativePreview,
   },
   {
     id: 'reforma',
@@ -18,8 +20,9 @@ const SERVICE_CARDS = [
     description: 'Uma solução para o entulho gerado durante reformas.',
     ctaLabel: 'ALUGAR CAÇAMBA',
     message: 'Olá! Preciso alugar uma caçamba para reforma e gostaria de orçamento.',
-    image: '/src/assets/images/cacamba_reforma_urbana_1796099255062.jpg',
-    imageAlt: 'Caçamba posicionada em residência durante reforma',
+    image: SECTION_IMAGES.serviceReforma.src,
+    imageAlt: SECTION_IMAGES.serviceReforma.alt,
+    isIllustrativePreview: SECTION_IMAGES.serviceReforma.isIllustrativePreview,
   },
   {
     id: 'entulho',
@@ -27,8 +30,9 @@ const SERVICE_CARDS = [
     description: 'Consulte as condições para retirada de resíduos de construção.',
     ctaLabel: 'PEDIR PELO WHATSAPP',
     message: 'Olá! Gostaria de consultar a locação de caçamba para retirada de entulho.',
-    image: '/src/assets/images/cacamba_estacionada_angulo_1796099256300.jpg',
-    imageAlt: 'Caçamba metálica preparada para retirada de resíduos da construção',
+    image: SECTION_IMAGES.serviceEntulho.src,
+    imageAlt: SECTION_IMAGES.serviceEntulho.alt,
+    isIllustrativePreview: SECTION_IMAGES.serviceEntulho.isIllustrativePreview,
   },
 ];
 
@@ -59,7 +63,7 @@ export function ServicesSection() {
                     alt={card.imageAlt}
                     title={card.title}
                     loading="lazy"
-                    isIllustrativePreview={true}
+                    isIllustrativePreview={card.isIllustrativePreview}
                     className="w-full h-full object-cover"
                   />
                 </div>

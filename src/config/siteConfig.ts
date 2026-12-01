@@ -6,6 +6,8 @@
  * com as informações reais da empresa antes de publicar e anunciar no Google Ads.
  */
 
+import { SECTION_IMAGES } from './galleryConfig';
+
 export const WHATSAPP_NUMBER = ''; // Exemplo após confirmação: '5511999999999' (DDI + DDD + número, sem símbolos)
 
 export const SITE_STATUS = {
@@ -77,6 +79,7 @@ export interface DumpsterSizeOption {
   shortDescription: string;
   image: string;
   imageAlt: string;
+  isIllustrativePreview: boolean;
   /** Indique true quando a categoria e a capacidade forem confirmadas pela empresa */
   confirmedAvailable: boolean;
   /** Mantém exibição estrutural em pré-publicação para conferência de layout */
@@ -90,8 +93,9 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     title: 'Caçamba Menor',
     confirmedCapacityLabel: '',
     shortDescription: 'Opção compacta para pequenas retiradas de entulho e espaços reduzidos.',
-    image: '/src/assets/images/cacamba_reforma_urbana_1796099255062.jpg',
-    imageAlt: 'Caçamba compacta estacionada em área residencial durante reforma',
+    image: SECTION_IMAGES.sizeMenor.src,
+    imageAlt: SECTION_IMAGES.sizeMenor.alt,
+    isIllustrativePreview: SECTION_IMAGES.sizeMenor.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage:
@@ -102,8 +106,9 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     title: 'Caçamba Intermediária',
     confirmedCapacityLabel: '',
     shortDescription: 'Alternativa equilibrada para reformas residenciais e etapas de obra.',
-    image: '/src/assets/images/cacamba_estacionada_angulo_1796099256300.jpg',
-    imageAlt: 'Caçamba metálica amarela de porte intermediário estacionada',
+    image: SECTION_IMAGES.sizeIntermediaria.src,
+    imageAlt: SECTION_IMAGES.sizeIntermediaria.alt,
+    isIllustrativePreview: SECTION_IMAGES.sizeIntermediaria.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage:
@@ -114,8 +119,9 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     title: 'Caçamba Maior Porte',
     confirmedCapacityLabel: '',
     shortDescription: 'Estrutura voltada para demandas maiores de obras e construção civil.',
-    image: '/src/assets/images/cacamba_obra_comercial_1796099256976.jpg',
-    imageAlt: 'Caçamba de maior porte posicionada em canteiro de obra civil',
+    image: SECTION_IMAGES.sizeMaior.src,
+    imageAlt: SECTION_IMAGES.sizeMaior.alt,
+    isIllustrativePreview: SECTION_IMAGES.sizeMaior.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage:
@@ -124,7 +130,7 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
 ];
 
 export interface RentalPeriodOption {
-  id: '1_dia' | '3_dias' | '7_dias';
+  id: '1_dia' | '3_dias' | '7_dias' | '15_dias' | 'mensal' | 'personalizado';
   daysNumber: string;
   daysUnit: string;
   title: string;
@@ -132,11 +138,18 @@ export interface RentalPeriodOption {
   ctaLabel: string;
   image: string;
   imageAlt: string;
+  isIllustrativePreview: boolean;
   /** Defina como true somente após confirmar que este período é oferecido comercialmente */
   confirmedAvailable: boolean;
   showInPrePublication: boolean;
   whatsappMessage: string;
-  trackingOrigin: 'periodo_1_dia' | 'periodo_3_dias' | 'periodo_7_dias';
+  trackingOrigin:
+    | 'periodo_1_dia'
+    | 'periodo_3_dias'
+    | 'periodo_7_dias'
+    | 'periodo_15_dias'
+    | 'periodo_mensal'
+    | 'periodo_personalizado';
 }
 
 export const RENTAL_PERIODS: RentalPeriodOption[] = [
@@ -147,8 +160,9 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     title: 'CAÇAMBA POR 1 DIA',
     description: 'Uma opção para necessidades pontuais de retirada de entulho.',
     ctaLabel: 'CONSULTAR 1 DIA',
-    image: '/src/assets/images/cacamba_caminhao_transporte_1796099256293.jpg',
-    imageAlt: 'Caminhão transportando caçamba amarela para atendimento de curta duração',
+    image: SECTION_IMAGES.period1Dia.src,
+    imageAlt: SECTION_IMAGES.period1Dia.alt,
+    isIllustrativePreview: SECTION_IMAGES.period1Dia.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 1 dia.',
@@ -161,8 +175,9 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     title: 'CAÇAMBA POR 3 DIAS',
     description: 'Uma alternativa para pequenas obras e reformas.',
     ctaLabel: 'CONSULTAR 3 DIAS',
-    image: '/src/assets/images/cacamba_reforma_urbana_1796099255062.jpg',
-    imageAlt: 'Caçamba amarela posicionada para reforma residencial',
+    image: SECTION_IMAGES.period3Dias.src,
+    imageAlt: SECTION_IMAGES.period3Dias.alt,
+    isIllustrativePreview: SECTION_IMAGES.period3Dias.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 3 dias.',
@@ -175,12 +190,59 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     title: 'CAÇAMBA POR 7 DIAS',
     description: 'Uma opção para serviços que precisam de mais tempo.',
     ctaLabel: 'CONSULTAR 7 DIAS',
-    image: '/src/assets/images/hero_cacamba_obra_1796099254734.jpg',
-    imageAlt: 'Caçamba instalada em obra residencial em andamento',
+    image: SECTION_IMAGES.period7Dias.src,
+    imageAlt: SECTION_IMAGES.period7Dias.alt,
+    isIllustrativePreview: SECTION_IMAGES.period7Dias.isIllustrativePreview,
     confirmedAvailable: false,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 7 dias.',
     trackingOrigin: 'periodo_7_dias',
+  },
+  {
+    id: '15_dias',
+    daysNumber: '15',
+    daysUnit: 'DIAS',
+    title: 'CAÇAMBA POR 15 DIAS',
+    description: 'Indicado para reformas maiores e etapas contínuas de construção.',
+    ctaLabel: 'CONSULTAR 15 DIAS',
+    image: SECTION_IMAGES.period15Dias.src,
+    imageAlt: SECTION_IMAGES.period15Dias.alt,
+    isIllustrativePreview: SECTION_IMAGES.period15Dias.isIllustrativePreview,
+    confirmedAvailable: false,
+    showInPrePublication: true,
+    whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 15 dias.',
+    trackingOrigin: 'periodo_15_dias',
+  },
+  {
+    id: 'mensal',
+    daysNumber: '30',
+    daysUnit: 'DIAS · MENSAL',
+    title: 'LOCAÇÃO MENSAL',
+    description: 'Alternativa para obras de médio e longo prazo com acompanhamento mensal.',
+    ctaLabel: 'CONSULTAR MENSAL',
+    image: SECTION_IMAGES.periodMensal.src,
+    imageAlt: SECTION_IMAGES.periodMensal.alt,
+    isIllustrativePreview: SECTION_IMAGES.periodMensal.isIllustrativePreview,
+    confirmedAvailable: false,
+    showInPrePublication: true,
+    whatsappMessage: 'Olá! Gostaria de consultar a locação mensal de caçamba.',
+    trackingOrigin: 'periodo_mensal',
+  },
+  {
+    id: 'personalizado',
+    daysNumber: '+',
+    daysUnit: 'PRAZO SOB MEDIDA',
+    title: 'MAIS DIAS E TROCAS',
+    description: 'Precisa de prazo maior ou trocas programadas? Consulte no WhatsApp.',
+    ctaLabel: 'CONSULTAR OUTROS PRAZOS',
+    image: SECTION_IMAGES.periodPersonalizado.src,
+    imageAlt: SECTION_IMAGES.periodPersonalizado.alt,
+    isIllustrativePreview: SECTION_IMAGES.periodPersonalizado.isIllustrativePreview,
+    confirmedAvailable: false,
+    showInPrePublication: true,
+    whatsappMessage:
+      'Olá! Preciso de uma caçamba por um período maior ou com trocas programadas. Gostaria de orçamento.',
+    trackingOrigin: 'periodo_personalizado',
   },
 ];
 

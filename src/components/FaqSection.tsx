@@ -24,7 +24,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'periodos',
     question: 'Quais são os períodos de locação?',
     answer:
-      'O site apresenta referências para períodos de 1, 3 e 7 dias. A disponibilidade de cada prazo, eventuais diárias adicionais e condições específicas devem ser confirmadas diretamente no orçamento pelo WhatsApp.',
+      'O site apresenta referências para períodos de 1, 3, 7 e 15 dias, além de locação mensal ou prazos personalizados. A disponibilidade de cada modalidade, eventuais diárias adicionais e condições específicas devem ser confirmadas diretamente no orçamento pelo WhatsApp.',
   },
   {
     id: 'tamanhos',

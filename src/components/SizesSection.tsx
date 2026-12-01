@@ -36,7 +36,7 @@ export function SizesSection() {
                     alt={size.imageAlt}
                     title={size.title}
                     loading="lazy"
-                    isIllustrativePreview={true}
+                    isIllustrativePreview={size.isIllustrativePreview}
                     className="w-full h-full object-cover"
                   />
                 </div>

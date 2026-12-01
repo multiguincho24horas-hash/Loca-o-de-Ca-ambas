@@ -15,7 +15,7 @@ export function HomePage() {
     <>
       <PageHead
         title="Aluguel de Caçambas para Entulho | Orçamento pelo WhatsApp"
-        description="Aluguel e locação de caçambas de entulho para obras, reformas e construção. Consulte tamanhos, períodos de 1, 3 e 7 dias e solicite orçamento pelo WhatsApp."
+        description="Aluguel e locação de caçambas de entulho para obras, reformas e construção. Períodos de 1, 3, 7, 15 dias, mensal e sob medida pelo WhatsApp."
         path="/"
       />
       <HeroSection />
