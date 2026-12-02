@@ -51,22 +51,24 @@ export function AboutPage() {
                 <dt className="text-neutral-500 font-medium">Nome / Marca</dt>
                 <dd className="text-[#151515] font-semibold mt-0.5">{COMPANY_INFO.brandName}</dd>
               </div>
+              {COMPANY_INFO.legalName && (
+                <div>
+                  <dt className="text-neutral-500 font-medium">Razão Social</dt>
+                  <dd className="text-[#151515] font-semibold mt-0.5">{COMPANY_INFO.legalName}</dd>
+                </div>
+              )}
+              {COMPANY_INFO.cnpj && (
+                <div>
+                  <dt className="text-neutral-500 font-medium">CNPJ</dt>
+                  <dd className="text-[#151515] font-semibold mt-0.5 tabular-nums">
+                    {COMPANY_INFO.cnpj}
+                  </dd>
+                </div>
+              )}
               <div>
-                <dt className="text-neutral-500 font-medium">Razão Social</dt>
+                <dt className="text-neutral-500 font-medium">Atendimento</dt>
                 <dd className="text-[#151515] font-semibold mt-0.5">
-                  {COMPANY_INFO.legalName || 'A preencher antes da publicação'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500 font-medium">CNPJ</dt>
-                <dd className="text-[#151515] font-semibold mt-0.5 tabular-nums">
-                  {COMPANY_INFO.cnpj || 'A preencher antes da publicação'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500 font-medium">Área de Atendimento</dt>
-                <dd className="text-[#151515] font-semibold mt-0.5">
-                  {COMPANY_INFO.serviceArea || 'A preencher antes da publicação'}
+                  {COMPANY_INFO.serviceArea || 'Consulte disponibilidade pelo WhatsApp'}
                 </dd>
               </div>
             </dl>

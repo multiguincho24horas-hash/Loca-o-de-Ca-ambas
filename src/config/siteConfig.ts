@@ -8,13 +8,13 @@
 
 import { SECTION_IMAGES } from './galleryConfig';
 
-export const WHATSAPP_NUMBER = ''; // Exemplo após confirmação: '5511999999999' (DDI + DDD + número, sem símbolos)
+export const WHATSAPP_NUMBER = '5531972714243';
 
 export const SITE_STATUS = {
-  /** Defina como false somente após preencher todos os dados reais, fotos próprias e revisão legal */
-  isPrePublication: true,
+  /** Defina como true apenas durante rascunho interno; false para site público e campanhas */
+  isPrePublication: false,
   /** Exibe legenda discreta identificando imagens ilustrativas de prévia */
-  showIllustrativeLabelsInPreview: true,
+  showIllustrativeLabelsInPreview: false,
 };
 
 export interface CompanyInfo {
@@ -41,7 +41,7 @@ export interface CompanyInfo {
 export const COMPANY_INFO: CompanyInfo = {
   brandName: 'Locação de Caçambas',
   legalName: '',
-  cnpj: '',
+  cnpj: '13.039.095/0001-07',
   address: '',
   phone: '',
   email: '',
@@ -96,7 +96,7 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     image: SECTION_IMAGES.sizeMenor.src,
     imageAlt: SECTION_IMAGES.sizeMenor.alt,
     isIllustrativePreview: SECTION_IMAGES.sizeMenor.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage:
       'Olá! Gostaria de saber quais tamanhos de caçambas menores estão disponíveis para locação.',
@@ -109,7 +109,7 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     image: SECTION_IMAGES.sizeIntermediaria.src,
     imageAlt: SECTION_IMAGES.sizeIntermediaria.alt,
     isIllustrativePreview: SECTION_IMAGES.sizeIntermediaria.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage:
       'Olá! Gostaria de saber quais tamanhos de caçambas estão disponíveis e consultar o orçamento.',
@@ -122,7 +122,7 @@ export const DUMPSTER_SIZES: DumpsterSizeOption[] = [
     image: SECTION_IMAGES.sizeMaior.src,
     imageAlt: SECTION_IMAGES.sizeMaior.alt,
     isIllustrativePreview: SECTION_IMAGES.sizeMaior.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage:
       'Olá! Gostaria de consultar a disponibilidade de caçambas maiores para obra.',
@@ -163,7 +163,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.period1Dia.src,
     imageAlt: SECTION_IMAGES.period1Dia.alt,
     isIllustrativePreview: SECTION_IMAGES.period1Dia.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 1 dia.',
     trackingOrigin: 'periodo_1_dia',
@@ -178,7 +178,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.period3Dias.src,
     imageAlt: SECTION_IMAGES.period3Dias.alt,
     isIllustrativePreview: SECTION_IMAGES.period3Dias.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 3 dias.',
     trackingOrigin: 'periodo_3_dias',
@@ -193,7 +193,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.period7Dias.src,
     imageAlt: SECTION_IMAGES.period7Dias.alt,
     isIllustrativePreview: SECTION_IMAGES.period7Dias.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 7 dias.',
     trackingOrigin: 'periodo_7_dias',
@@ -208,7 +208,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.period15Dias.src,
     imageAlt: SECTION_IMAGES.period15Dias.alt,
     isIllustrativePreview: SECTION_IMAGES.period15Dias.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar o aluguel de uma caçamba por 15 dias.',
     trackingOrigin: 'periodo_15_dias',
@@ -223,7 +223,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.periodMensal.src,
     imageAlt: SECTION_IMAGES.periodMensal.alt,
     isIllustrativePreview: SECTION_IMAGES.periodMensal.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage: 'Olá! Gostaria de consultar a locação mensal de caçamba.',
     trackingOrigin: 'periodo_mensal',
@@ -238,7 +238,7 @@ export const RENTAL_PERIODS: RentalPeriodOption[] = [
     image: SECTION_IMAGES.periodPersonalizado.src,
     imageAlt: SECTION_IMAGES.periodPersonalizado.alt,
     isIllustrativePreview: SECTION_IMAGES.periodPersonalizado.isIllustrativePreview,
-    confirmedAvailable: false,
+    confirmedAvailable: true,
     showInPrePublication: true,
     whatsappMessage:
       'Olá! Preciso de uma caçamba por um período maior ou com trocas programadas. Gostaria de orçamento.',

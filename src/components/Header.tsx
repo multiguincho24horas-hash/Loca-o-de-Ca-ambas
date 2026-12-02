@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, AlertTriangle } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO } from '../config/siteConfig';
-import { useSite } from '../context/SiteContext';
 import { WhatsAppButton } from './WhatsAppButton';
 
 const NAV_ITEMS = [
@@ -15,7 +14,6 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { isPrePublication, openPrePubChecklist } = useSite();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -35,27 +33,6 @@ export function Header() {
 
   return (
     <>
-      {isPrePublication && (
-        <div className="bg-[#FFC400] text-[#151515] px-4 py-1.5 text-xs font-medium border-b border-black/10">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">
-                Modo pré-publicação: configure WhatsApp, dados comerciais e fotos reais antes de
-                veicular anúncios.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={openPrePubChecklist}
-              className="font-bold underline underline-offset-2 hover:text-black whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Ver pendências
-            </button>
-          </div>
-        </div>
-      )}
-
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-8">
           {/* Zona 1: Wordmark em linha única */}

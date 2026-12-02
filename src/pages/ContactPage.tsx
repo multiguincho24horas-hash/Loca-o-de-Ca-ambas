@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, MapPin, Phone, Clock } from 'lucide-react';
 import { PageHead } from '../components/PageHead';
 import { COMPANY_INFO, WHATSAPP_NUMBER } from '../config/siteConfig';
 import { WhatsAppButton } from '../components/WhatsAppButton';
+import { formatWhatsAppDisplay } from '../utils/whatsapp';
 
 export function ContactPage() {
   return (
@@ -38,7 +39,7 @@ export function ContactPage() {
             <h2 className="font-display text-xl font-extrabold">Atendimento pelo WhatsApp</h2>
             <p className="text-sm sm:text-base text-white/80">
               {WHATSAPP_NUMBER
-                ? `Número configurado: ${WHATSAPP_NUMBER}`
+                ? `Número configurado: ${formatWhatsAppDisplay(WHATSAPP_NUMBER)}`
                 : 'O número oficial de WhatsApp será configurado antes da publicação comercial.'}
             </p>
             <WhatsAppButton
@@ -53,45 +54,42 @@ export function ContactPage() {
             <div className="p-5 rounded-xl bg-[#F5F5F5] border border-neutral-200 space-y-1.5">
               <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Telefone Comercial</span>
+                <span>Telefone / WhatsApp</span>
               </div>
               <p className="text-sm text-neutral-700 tabular-nums">
-                {COMPANY_INFO.phone || 'A definir antes da publicação'}
+                {COMPANY_INFO.phone || formatWhatsAppDisplay(WHATSAPP_NUMBER)}
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#F5F5F5] border border-neutral-200 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
-                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>E-mail Comercial</span>
+            {COMPANY_INFO.email && (
+              <div className="p-5 rounded-xl bg-[#F5F5F5] border border-neutral-200 space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>E-mail Comercial</span>
+                </div>
+                <p className="text-sm text-neutral-700 break-all">{COMPANY_INFO.email}</p>
               </div>
-              <p className="text-sm text-neutral-700 break-all">
-                {COMPANY_INFO.email || 'A definir antes da publicação'}
-              </p>
-            </div>
+            )}
 
             <div className="p-5 rounded-xl bg-[#F5F5F5] border border-neutral-200 space-y-1.5">
               <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
                 <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Endereço e Região</span>
+                <span>Área de Atendimento</span>
               </div>
               <p className="text-sm text-neutral-700">
-                {COMPANY_INFO.address || 'Endereço a definir antes da publicação'}
+                {COMPANY_INFO.address ||
+                  COMPANY_INFO.serviceArea ||
+                  'Consulte a região de entrega pelo WhatsApp'}
               </p>
-              {COMPANY_INFO.serviceArea && (
-                <p className="text-xs text-neutral-600">
-                  Atendimento: {COMPANY_INFO.serviceArea}
-                </p>
-              )}
             </div>
 
             <div className="p-5 rounded-xl bg-[#F5F5F5] border border-neutral-200 space-y-1.5">
               <div className="flex items-center gap-2 text-sm font-bold text-[#151515]">
                 <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Horário de Atendimento</span>
+                <span>Atendimento e Orçamentos</span>
               </div>
               <p className="text-sm text-neutral-700">
-                {COMPANY_INFO.businessHours || 'A definir antes da publicação'}
+                {COMPANY_INFO.businessHours || 'Solicitação direta pelo WhatsApp'}
               </p>
             </div>
           </div>

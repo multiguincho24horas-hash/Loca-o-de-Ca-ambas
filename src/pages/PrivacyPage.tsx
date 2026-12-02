@@ -28,7 +28,7 @@ export function PrivacyPage() {
               Política de Privacidade
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
-              Documento editável para revisão jurídica antes da publicação comercial.
+              Transparência sobre cookies, medição de acessos e atendimento pelo WhatsApp.
             </p>
           </div>
 
@@ -82,8 +82,7 @@ export function PrivacyPage() {
               <p>
                 Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), o titular pode
                 solicitar informações, correção ou eliminação de eventuais dados tratados durante o
-                atendimento comercial entrando em contato pelos canais oficiais da empresa após a
-                publicação.
+                atendimento comercial entrando em contato pelos canais oficiais da empresa.
               </p>
             </section>
           </div>

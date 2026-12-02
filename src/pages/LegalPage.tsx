@@ -5,9 +5,11 @@ import { PageHead } from '../components/PageHead';
 import {
   COMPANY_INFO,
   SITE_STATUS,
+  WHATSAPP_NUMBER,
   getPrePublicationChecklist,
 } from '../config/siteConfig';
 import { hasConfirmedRealPhotos } from '../config/galleryConfig';
+import { formatWhatsAppDisplay } from '../utils/whatsapp';
 
 export function LegalPage() {
   const checklist = getPrePublicationChecklist(hasConfirmedRealPhotos());
@@ -35,8 +37,7 @@ export function LegalPage() {
               Informações Legais e Transparência Comercial
             </h1>
             <p className="mt-2.5 text-base text-neutral-600">
-              Dados obrigatórios do responsável comercial para publicação e conformidade com
-              políticas de publicidade.
+              Identificação do responsável comercial e canais oficiais de atendimento.
             </p>
           </div>
 
@@ -49,36 +50,48 @@ export function LegalPage() {
                 <dt className="text-neutral-500">Nome Comercial</dt>
                 <dd className="font-semibold text-[#151515] mt-0.5">{COMPANY_INFO.brandName}</dd>
               </div>
-              <div>
-                <dt className="text-neutral-500">Razão Social</dt>
-                <dd className="font-semibold text-[#151515] mt-0.5">
-                  {COMPANY_INFO.legalName || 'Pendente de preenchimento'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500">CNPJ</dt>
-                <dd className="font-semibold text-[#151515] mt-0.5 tabular-nums">
-                  {COMPANY_INFO.cnpj || 'Pendente de preenchimento'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500">Endereço Completo</dt>
-                <dd className="font-semibold text-[#151515] mt-0.5">
-                  {COMPANY_INFO.address || 'Pendente de preenchimento'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500">E-mail de Contato</dt>
-                <dd className="font-semibold text-[#151515] mt-0.5">
-                  {COMPANY_INFO.email || 'Pendente de preenchimento'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500">Telefone</dt>
-                <dd className="font-semibold text-[#151515] mt-0.5 tabular-nums">
-                  {COMPANY_INFO.phone || 'Pendente de preenchimento'}
-                </dd>
-              </div>
+              {COMPANY_INFO.legalName && (
+                <div>
+                  <dt className="text-neutral-500">Razão Social</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5">{COMPANY_INFO.legalName}</dd>
+                </div>
+              )}
+              {COMPANY_INFO.cnpj && (
+                <div>
+                  <dt className="text-neutral-500">CNPJ</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5 tabular-nums">
+                    {COMPANY_INFO.cnpj}
+                  </dd>
+                </div>
+              )}
+              {WHATSAPP_NUMBER && (
+                <div>
+                  <dt className="text-neutral-500">WhatsApp Comercial</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5 tabular-nums">
+                    {formatWhatsAppDisplay(WHATSAPP_NUMBER)}
+                  </dd>
+                </div>
+              )}
+              {COMPANY_INFO.address && (
+                <div>
+                  <dt className="text-neutral-500">Endereço Completo</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5">{COMPANY_INFO.address}</dd>
+                </div>
+              )}
+              {COMPANY_INFO.email && (
+                <div>
+                  <dt className="text-neutral-500">E-mail de Contato</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5">{COMPANY_INFO.email}</dd>
+                </div>
+              )}
+              {COMPANY_INFO.phone && (
+                <div>
+                  <dt className="text-neutral-500">Telefone</dt>
+                  <dd className="font-semibold text-[#151515] mt-0.5 tabular-nums">
+                    {COMPANY_INFO.phone}
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
 

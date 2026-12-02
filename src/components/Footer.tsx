@@ -1,11 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, WHATSAPP_NUMBER } from '../config/siteConfig';
-import { useSite } from '../context/SiteContext';
+import { formatWhatsAppDisplay } from '../utils/whatsapp';
 
 export function Footer() {
-  const { isPrePublication, openPrePubChecklist } = useSite();
-
   return (
     <footer className="bg-[#151515] text-white border-t border-white/10 pt-14 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,32 +20,24 @@ export function Footer() {
               Locação e aluguel de caçambas de entulho para obras, reformas e construção civil com
               atendimento via WhatsApp.
             </p>
-            {isPrePublication && (
-              <p className="text-xs text-[#FFC400]">
-                Versão em pré-publicação — dados comerciais completos devem ser confirmados antes
-                da veiculação de anúncios.
-              </p>
-            )}
           </div>
 
-          {/* Dados comerciais configuráveis (sem dados inventados) */}
+          {/* Dados comerciais configurados */}
           <div className="space-y-2.5 text-sm">
             <h2 className="font-display text-sm font-bold text-white tracking-wide">
               Identificação Comercial
             </h2>
             <ul className="space-y-1.5 text-white/70 text-xs sm:text-sm">
-              <li>
-                Razão Social:{' '}
-                <span className="text-white">
-                  {COMPANY_INFO.legalName || 'A configurar antes da publicação'}
-                </span>
-              </li>
-              <li>
-                CNPJ:{' '}
-                <span className="text-white tabular-nums">
-                  {COMPANY_INFO.cnpj || 'A configurar antes da publicação'}
-                </span>
-              </li>
+              {COMPANY_INFO.legalName && (
+                <li>
+                  Razão Social: <span className="text-white">{COMPANY_INFO.legalName}</span>
+                </li>
+              )}
+              {COMPANY_INFO.cnpj && (
+                <li>
+                  CNPJ: <span className="text-white tabular-nums">{COMPANY_INFO.cnpj}</span>
+                </li>
+              )}
               {COMPANY_INFO.address && (
                 <li>
                   Endereço: <span className="text-white">{COMPANY_INFO.address}</span>
@@ -66,7 +56,10 @@ export function Footer() {
               )}
               {WHATSAPP_NUMBER && (
                 <li>
-                  WhatsApp: <span className="text-white tabular-nums">{WHATSAPP_NUMBER}</span>
+                  WhatsApp:{' '}
+                  <span className="text-white tabular-nums">
+                    {formatWhatsAppDisplay(WHATSAPP_NUMBER)}
+                  </span>
                 </li>
               )}
             </ul>
@@ -102,22 +95,14 @@ export function Footer() {
               >
                 Informações Legais
               </Link>
-              {isPrePublication && (
-                <button
-                  type="button"
-                  onClick={openPrePubChecklist}
-                  className="text-left text-[#FFC400] hover:underline underline-offset-2 text-xs font-semibold pt-1 w-fit cursor-pointer"
-                >
-                  Checklist de Pré-Publicação
-                </button>
-              )}
             </nav>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.legalName || COMPANY_INFO.brandName}.
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName || COMPANY_INFO.brandName}
+            {COMPANY_INFO.cnpj ? ` · CNPJ ${COMPANY_INFO.cnpj}` : ''}.
           </p>
           <p>
             Disponibilidade, valores e condições de locação sujeitos à confirmação no atendimento.
