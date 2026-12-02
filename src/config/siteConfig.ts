@@ -64,7 +64,7 @@ export interface TrackingConfig {
 }
 
 export const TRACKING_CONFIG: TrackingConfig = {
-  gtmId: '',
+  gtmId: 'GTM-PK4TX4TC',
   ga4Id: '',
   googleAdsId: '',
   googleAdsConversionLabel: '',

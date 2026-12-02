@@ -53,7 +53,16 @@ export function initConfiguredTracking(): void {
     updateConsentState(saved === 'accepted');
   }
 
-  // Carrega GTM somente se um ID real for configurado
+  const hasGoogleTagLoaded = Boolean(
+    document.querySelector('script[src*="googletagmanager.com"]')
+  );
+
+  // Evita duplicar a tag do Google caso já esteja instalada no <head> do index.html
+  if (hasGoogleTagLoaded) {
+    return;
+  }
+
+  // Carrega GTM somente se um ID real for configurado e não estiver no index.html
   if (TRACKING_CONFIG.gtmId && !document.getElementById('gtm-script')) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
