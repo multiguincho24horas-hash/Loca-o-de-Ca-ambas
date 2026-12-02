@@ -39,7 +39,7 @@ export interface CompanyInfo {
 }
 
 export const COMPANY_INFO: CompanyInfo = {
-  brandName: 'Locação de Caçambas',
+  brandName: 'LOCA CAÇAMBAS',
   legalName: '',
   cnpj: '13.039.095/0001-07',
   address: '',

@@ -1,5 +1,7 @@
 import React from 'react';
+import { Expand } from 'lucide-react';
 import { SECTION_IMAGES } from '../config/galleryConfig';
+import { useSite } from '../context/SiteContext';
 import { ResponsiveImage } from './ResponsiveImage';
 import { WhatsAppButton } from './WhatsAppButton';
 
@@ -37,6 +39,15 @@ const SERVICE_CARDS = [
 ];
 
 export function ServicesSection() {
+  const { openLightbox } = useSite();
+
+  const lightboxList = SERVICE_CARDS.map((c) => ({
+    src: c.image,
+    alt: c.imageAlt,
+    title: c.title,
+    description: c.description,
+  }));
+
   return (
     <section id="servicos" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,22 +62,35 @@ export function ServicesSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {SERVICE_CARDS.map((card) => (
+          {SERVICE_CARDS.map((card, index) => (
             <article
               key={card.id}
               className="bg-[#F5F5F5] rounded-xl overflow-hidden border border-neutral-200 flex flex-col justify-between"
             >
               <div>
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#292929]">
-                  <ResponsiveImage
-                    src={card.image}
-                    alt={card.imageAlt}
-                    title={card.title}
-                    loading="lazy"
-                    isIllustrativePreview={card.isIllustrativePreview}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(lightboxList, index)}
+                  className="group relative block aspect-[4/3] w-full overflow-hidden bg-[#292929] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400]"
+                  aria-label={`Ampliar foto: ${card.title}`}
+                >
+                  <div className="absolute inset-0">
+                    <ResponsiveImage
+                      src={card.image}
+                      alt={card.imageAlt}
+                      title={card.title}
+                      loading="lazy"
+                      isIllustrativePreview={card.isIllustrativePreview}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#151515]/75 text-white flex items-center justify-center group-hover:bg-[#FFC400] group-hover:text-[#151515] transition-colors pointer-events-none"
+                  >
+                    <Expand className="w-4 h-4" />
+                  </span>
+                </button>
                 <div className="p-6">
                   <h3 className="font-display text-xl font-extrabold text-[#151515]">
                     {card.title}

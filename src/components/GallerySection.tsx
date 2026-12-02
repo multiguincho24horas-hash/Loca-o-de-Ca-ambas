@@ -5,8 +5,8 @@ import {
   getOrderedGalleryPhotos,
   type GalleryCategory,
 } from '../config/galleryConfig';
+import { useSite } from '../context/SiteContext';
 import { ResponsiveImage } from './ResponsiveImage';
-import { LightboxModal } from './LightboxModal';
 import { WhatsAppButton } from './WhatsAppButton';
 
 const FILTER_CATEGORIES: GalleryCategory[] = [
@@ -19,7 +19,7 @@ const FILTER_CATEGORIES: GalleryCategory[] = [
 
 export function GallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('todas');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const { openLightbox } = useSite();
 
   const orderedPhotos = useMemo(() => getOrderedGalleryPhotos(), []);
 
@@ -27,6 +27,18 @@ export function GallerySection() {
     if (selectedCategory === 'todas') return orderedPhotos;
     return orderedPhotos.filter((photo) => photo.category === selectedCategory);
   }, [orderedPhotos, selectedCategory]);
+
+  const handleOpenPhoto = (index: number) => {
+    openLightbox(
+      filteredPhotos.map((p) => ({
+        src: p.src,
+        alt: p.alt,
+        title: p.title,
+        description: p.description,
+      })),
+      index
+    );
+  };
 
   return (
     <section id="galeria" className="py-16 sm:py-24 bg-white">
@@ -76,33 +88,35 @@ export function GallerySection() {
               <button
                 key={photo.id}
                 type="button"
-                onClick={() => setLightboxIndex(index)}
-                className={`group relative text-left rounded-xl overflow-hidden bg-[#292929] border border-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400] cursor-pointer ${
+                onClick={() => handleOpenPhoto(index)}
+                className={`group relative block w-full text-left rounded-xl overflow-hidden bg-[#292929] border border-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400] cursor-pointer ${
                   isFeatured ? 'sm:col-span-2 lg:col-span-2 aspect-[16/10]' : 'aspect-[4/3]'
                 }`}
                 aria-label={`Ampliar foto: ${photo.title}`}
               >
-                <ResponsiveImage
-                  src={photo.src}
-                  alt={photo.alt}
-                  title={photo.title}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  isIllustrativePreview={photo.isIllustrativePreview}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+                <div className="absolute inset-0">
+                  <ResponsiveImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    title={photo.title}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    isIllustrativePreview={photo.isIllustrativePreview}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
 
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#151515]/85 via-[#151515]/20 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#151515]/85 via-[#151515]/20 to-transparent pointer-events-none"
                 />
 
-                <div className="absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#151515]/75 text-white flex items-center justify-center opacity-90 group-hover:bg-[#FFC400] group-hover:text-[#151515] transition-colors">
+                <div className="absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#151515]/75 text-white flex items-center justify-center opacity-90 group-hover:bg-[#FFC400] group-hover:text-[#151515] transition-colors pointer-events-none">
                   <Expand className="w-4 h-4" aria-hidden="true" />
                 </div>
 
-                <div className="absolute bottom-3 inset-x-4 flex items-end justify-between gap-3">
+                <div className="absolute bottom-3 inset-x-4 flex items-end justify-between gap-3 pointer-events-none">
                   <div className="min-w-0">
                     <p className="text-sm sm:text-base font-bold text-white leading-snug">
                       {photo.title}
@@ -127,13 +141,6 @@ export function GallerySection() {
           />
         </div>
       </div>
-
-      <LightboxModal
-        photos={filteredPhotos}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-      />
     </section>
   );
 }

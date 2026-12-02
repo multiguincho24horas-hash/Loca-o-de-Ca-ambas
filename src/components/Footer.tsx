@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, WHATSAPP_NUMBER } from '../config/siteConfig';
 import { formatWhatsAppDisplay } from '../utils/whatsapp';
+import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   return (
@@ -12,9 +13,10 @@ export function Footer() {
           <div className="space-y-3">
             <Link
               to="/"
-              className="font-display text-xl font-extrabold tracking-tight text-white inline-block"
+              className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400] rounded-lg"
+              aria-label="LOCA CAÇAMBAS — Página inicial"
             >
-              {COMPANY_INFO.brandName}
+              <BrandLogo variant="dark" size="md" />
             </Link>
             <p className="text-sm text-white/70 max-w-sm leading-relaxed">
               Locação e aluguel de caçambas de entulho para obras, reformas e construção civil com

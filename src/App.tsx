@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { PrePubModal } from './components/PrePubModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { LightboxModal } from './components/LightboxModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -49,6 +50,7 @@ export default function App() {
           <Footer />
           <FloatingWhatsApp />
           <CookieConsentBanner />
+          <LightboxModal />
           <PrePubModal />
         </div>
       </SiteProvider>
