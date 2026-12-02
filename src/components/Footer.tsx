@@ -92,6 +92,12 @@ export function Footer() {
                 Política de Privacidade
               </Link>
               <Link
+                to="/termos"
+                className="text-white/75 hover:text-[#FFC400] transition-colors w-fit"
+              >
+                Termos de Uso
+              </Link>
+              <Link
                 to="/informacoes-legais"
                 className="text-white/75 hover:text-[#FFC400] transition-colors w-fit"
               >

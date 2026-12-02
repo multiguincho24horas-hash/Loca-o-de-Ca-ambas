@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowDownRight, Calendar, Camera, Hammer, MessageCircle } from 'lucide-react';
 import { getPrimaryHeroPhoto } from '../config/galleryConfig';
-import { SITE_STATUS } from '../config/siteConfig';
 import { WhatsAppButton } from './WhatsAppButton';
 import { useSite } from '../context/SiteContext';
 import { trackWhatsAppClick } from '../utils/analytics';
@@ -79,14 +78,6 @@ export function HeroSection() {
                 <ArrowDownRight className="w-4 h-4 text-[#FFC400]" aria-hidden="true" />
               </a>
             </div>
-
-            {SITE_STATUS.isPrePublication &&
-              SITE_STATUS.showIllustrativeLabelsInPreview &&
-              heroPhoto.isIllustrativePreview && (
-                <p className="mt-5 text-xs text-white/70">
-                  Imagem ilustrativa de prévia — substituir por fotografia própria da empresa.
-                </p>
-              )}
           </div>
         </div>
       </div>

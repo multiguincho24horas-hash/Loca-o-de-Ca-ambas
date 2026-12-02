@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Truck } from 'lucide-react';
-import { SITE_STATUS } from '../config/siteConfig';
 
 interface ResponsiveImageProps {
   src: string;
@@ -61,14 +60,6 @@ export function ResponsiveImage({
         onError={() => setHasError(true)}
         className={className}
       />
-      {SITE_STATUS.isPrePublication &&
-        SITE_STATUS.showIllustrativeLabelsInPreview &&
-        isIllustrativePreview &&
-        !hidePreviewTag && (
-          <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 text-[11px] font-medium bg-[#151515]/85 text-white/90 rounded border border-white/15 backdrop-blur-xs pointer-events-none">
-            Prévia ilustrativa · Substituir por foto própria
-          </span>
-        )}
     </div>
   );
 }
